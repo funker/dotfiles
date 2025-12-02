@@ -107,11 +107,23 @@ if ! shopt -oq posix; then
   fi
 fi
 
-# Launch The Fuck
-eval "$(thefuck --alias --enable-experimental-instant-mode)"
+# --- Optik & Prompt ---
 
-# Launch neofetch
-neofetch #--config ~/.config/neofetch/config.conf
+# System-Infos beim Start (Fastfetch bevorzugt, Fallback auf Neofetch)
+if command -v fastfetch &> /dev/null; then
+    fastfetch
+elif command -v neofetch &> /dev/null; then
+    neofetch
+fi
 
-# Launch Starship
-eval "$(starship init bash)"
+# Starship Prompt
+if command -v starship &> /dev/null; then
+    eval "$(starship init bash)"
+fi
+
+# Nur auf dem Docker-Host ins ~/docker-Verzeichnis wechseln,
+# wenn das Verzeichnis existiert und Docker installiert ist
+
+if command -v docker >/dev/null 2>&1 && [ -d "$HOME/docker" ]; then
+  cd "$HOME/docker"
+fi
