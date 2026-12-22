@@ -4,13 +4,18 @@ alias cls='clear'
 
     ## Ansible
 
-alias ansible='docker run --rm -it -v $HOME/ansible:/ansible -v $HOME/.ssh:/root/.ssh:ro -w /ansible ansible/ansible ansible'
-alias ansible-playbook='docker run --rm -it -v $HOME/ansible:/ansible -v $HOME/.ssh:/root/.ssh:ro -w /ansible ansible/ansible ansible-playbook'
-alias ansible-inventory='docker run --rm -it -v $HOME/ansible:/ansible -v $HOME/.ssh:/root/.ssh:ro -w /ansible ansible/ansible ansible-inventory'
+# Nur per Docker, wenn Ansible nicht installiert ist (auf primus ist es das)
+if ! type -P ansible >/dev/null; then
+  alias ansible='docker run --rm -it -v $HOME/ansible:/ansible -v $HOME/.ssh:/root/.ssh:ro -w /ansible ansible/ansible ansible'
+  alias ansible-playbook='docker run --rm -it -v $HOME/ansible:/ansible -v $HOME/.ssh:/root/.ssh:ro -w /ansible ansible/ansible ansible-playbook'
+  alias ansible-inventory='docker run --rm -it -v $HOME/ansible:/ansible -v $HOME/.ssh:/root/.ssh:ro -w /ansible ansible/ansible ansible-inventory'
+fi
 
     ## OpenTofu
 
-alias tofu='docker run --rm -it -v ~/docker/opentofu:/workspace -w /workspace ghcr.io/opentofu/opentofu:1.6.0'
+if ! type -P tofu >/dev/null; then
+  alias tofu='docker run --rm -it -v ~/docker/opentofu:/workspace -w /workspace ghcr.io/opentofu/opentofu:1.6.0'
+fi
 alias tofu-init='tofu init'
 alias tofu-validate='tofu'
 alias tofu-plan='tofu plan'
