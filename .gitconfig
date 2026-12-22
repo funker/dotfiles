@@ -3,3 +3,6 @@
 	name = Jan Amundsen
 [init]
 	defaultBranch = main
+# Einstellungen nur für diese Maschine (z. B. von "gh auth setup-git")
+[include]
+	path = ~/.gitconfig.local
